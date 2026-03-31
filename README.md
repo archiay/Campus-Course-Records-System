@@ -1,143 +1,126 @@
 # Campus Course & Records Manager (CCRM)
 
-**CCRM** is a console-based Java SE application that allows institutes to manage students, courses, enrollments, grades, and transcripts with import/export functionality.
+A console-based Java SE application developed as part of the Bring Your Own Project (BYOP) to manage student records, course enrollments, grades, and transcripts in an organized and efficient manner.
+
+---
+
+## Project Details
+
+* Name: Archi Israni
+* Registration Number: 24BHI10003
+* Course: CSE2006 – Programming in Java
+* Semester: Winter 2025–26
+* Faculty: Dr. E. Nirmala
 
 ---
 
 ## Project Overview
 
-Campus Course & Records Manager (CCRM) is designed to handle:
+The Campus Course & Records Manager (CCRM) is designed to provide a structured solution for managing academic data within an institution. The system allows users to maintain student records, manage courses, track enrollments, and record grades through a modular and scalable design.
 
-- **Students**: Add, update, deactivate, and enroll/unenroll in courses.
-- **Courses**: Add, update, list, search, assign instructors.
-- **Grades & Transcripts**: Record marks, compute GPA, and print transcripts.
-- **File Utilities**: Import/export CSV files and perform timestamped backups of course/student data.
+---
 
-**How to Run:**
+## Problem Statement
 
-1. Ensure **Java SE 17** or higher is installed.
-2. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/Campus-Course-Records-Manager.git
-Open the project in Eclipse IDE.
+Managing student records, course data, and academic performance manually can lead to inefficiencies, errors, and lack of proper organization.
 
-Compile and run the main class:
+This project addresses the need for a centralized system that enables:
 
-bash
-Copy code
-javac -d bin src/edu/ccrm/MainApp.java
-java -cp bin edu.ccrm.MainApp
-Evolution of Java
-1995 – Java 1.0: Platform-independent programming language.
+* Efficient management of student and course information
+* Easy tracking of enrollments
+* Structured recording and retrieval of academic performance
 
-1998 – Java 1.2: Collections Framework introduced.
+---
 
-2004 – Java 5: Generics, enums, annotations, enhanced for-loop.
+## Features
 
-2011 – Java 7: NIO.2, try-with-resources, improved I/O.
+* Student Management (add, update, deactivate)
+* Course Management (create, update, assign instructor)
+* Enrollment System (enroll and manage course registrations)
+* Transcript Management (record and display grades)
+* CSV Import/Export (data persistence)
+* Backup System (timestamped backups of data)
+* Modular Architecture for better maintainability
 
-2014 – Java 8: Lambda expressions, Stream API, functional programming.
+---
 
-2017 – Java 9–10: Modules, local-variable type inference.
+## Technologies Used
 
-2021 – Java 17: LTS, enhanced pattern matching, modern date/time API improvements.
+* Java SE (JDK 17 or higher)
+* Java Collections Framework
+* Java NIO (File Handling)
+* Object-Oriented Programming (Encapsulation, Inheritance, Abstraction, Polymorphism)
 
-Java ME vs SE vs EE
-Feature	Java ME	Java SE	Java EE
-Target	Mobile & embedded devices	Desktop & standard apps	Large-scale enterprise apps
-Libraries	Lightweight APIs	Core Java APIs	Servlets, JSP, EJB, Web Services
-Deployment	Small devices, IoT	PCs, laptops	Application servers
-Use Case	Mobile apps, embedded systems	Console & GUI apps	Enterprise web apps, distributed systems
+---
 
-JDK, JRE, and JVM Explained
-JVM (Java Virtual Machine): Executes Java bytecode and provides platform independence.
+## Project Structure
 
-JRE (Java Runtime Environment): JVM + core libraries to run Java applications.
+```text
+src/
+ └── edu/ccrm/
+      ├── domain/        # Core classes (Student, Course, etc.)
+      ├── service/       # Business logic
+      ├── io/            # File handling (CSV, backup)
+      ├── config/        # Configuration classes
+      └── cli/           # Main application (MainApp.java)
+```
 
-JDK (Java Development Kit): JRE + compiler (javac) + development tools for building Java applications.
+---
 
-Flow:
+## How to Run
 
-scss
-Copy code
-Java Source (.java) → javac compiler → Bytecode (.class) → JVM executes
-Windows Install Steps
-1. Install Java SE
-Download JDK from Oracle/OpenJDK.
+1. Ensure Java JDK 17 or higher is installed
 
-Run the installer and set JAVA_HOME:
+2. Clone the repository
 
-ini
-Copy code
-JAVA_HOME = C:\Program Files\Java\jdk-17
-Add to Path:
+```bash
+git clone https://github.com/archiay/Campus-Course-Records-Manager.git
+```
 
-ini
-Copy code
-PATH = %JAVA_HOME%\bin;%PATH%
-Verify installation:
+3. Compile the project
 
-bash
-Copy code
-java -version
-javac -version
-Screenshot:
+```bash
+javac -d bin src/edu/ccrm/cli/MainApp.java
+```
 
-2. Install Eclipse IDE
-Download Eclipse IDE for Java Developers.
+4. Run the application
 
-Extract and open eclipse.exe.
+```bash
+java -cp bin edu.ccrm.cli.MainApp
+```
 
-Create a new Java project: File → New → Java Project → Project Name → Finish.
+---
 
-Import source files (src/edu/ccrm/...).
+## Sample Output
 
-Right-click MainApp.java → Run As → Java Application.
+Include screenshots of:
 
-Screenshot:
+* Program execution
+* Student addition
+* Enrollment process
+* Transcript output
 
-Mapping Table: Syllabus Topic → File/Class/Method
-Syllabus Topic	File/Class	Method/Implementation
-Encapsulation	Student.java	private fields + getters/setters
-Inheritance	(Optional) Instructor.java → Person.java	N/A
-Polymorphism	TranscriptService.java	printTranscript()
-Abstraction	Person.java (abstract)	Abstract methods for Student/Instructor
-Exception Handling	StudentService.java	addStudent(), removeStudent()
-File I/O (NIO.2)	ImportExportService.java	exportStudents(), importStudents()
-Streams & Lambdas	ReportService.java (optional)	filter/search courses using Stream API
-Enums	Semester.java, Grade.java	Course.semester, Transcript.grade
-Recursion	BackupService.java	computeBackupSize(Path path)
+---
 
-Enabling Assertions
-Assertions are used to check program correctness during development.
+## Concepts Implemented
 
-Code Example:
+* Encapsulation through private fields and accessors
+* Inheritance using base and derived classes
+* Abstraction using abstract classes
+* Polymorphism through method overriding
+* Use of collections (List, Map)
+* File handling using CSV and Java NIO
 
-java
-Copy code
-assert student.getId() != null : "Student ID cannot be null";
-Enable Assertions at Runtime:
+---
 
-bash
-Copy code
-java -ea edu.ccrm.MainApp
-Usage Example
-java
-Copy code
-StudentService studentService = new StudentService();
-EnrollmentService enrollmentService = new EnrollmentService();
-TranscriptService transcriptService = new TranscriptService();
-ImportExportService ioService = new ImportExportService("data");
+## Conclusion
 
-// Add students, enroll, record grades, export/import CSV
-Screenshots
-Program Running Example:
+The Campus Course & Records Manager demonstrates the application of core Java concepts in solving a real-world problem related to academic data management. The project emphasizes clean design, modular structure, and practical implementation of programming principles.
 
-Backup Folder Structure:
+---
 
-References
-Oracle Java SE Documentation: https://docs.oracle.com/javase/
+## References
 
-Java Tutorials: https://docs.oracle.com/javase/tutorial/
-
-Java NIO.2 Guide: https://docs.oracle.com/javase/7/docs/api/java/nio/file/package-summary.html
+* Oracle Java Documentation
+* Java Tutorials (Oracle)
+* Course Materials – CSE2006
